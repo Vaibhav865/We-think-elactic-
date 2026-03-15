@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Loader</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+        }
+
+        .loader-container {
+            text-align: center;
+        }
+
+        .loader-image {
+            width: 200px;
+            height: 200px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loader-container">
+        <img class="loader-image" src="assets/074053de-c591-482d-a32c-1f50bec74dac.svg" alt="Loading Image 1"> 
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js"></script>
+    <script>
+        const images = [
+            '4de000aa0c2fcb4105f0b.svg',
+            '4e7e9b9fc472434d65a23.svg',
+            '5b10214f-0675-4d95-88f3-e0909ebcb27a.svg',
+            // Add more image paths here
+        ];
+
+        let currentImageIndex = 0;
+
+        function loadNextImage() {
+            const loaderImage = document.querySelector('.loader-image');
+            loaderImage.src = images[currentImageIndex];
+
+            currentImageIndex++;
+
+            if (currentImageIndex >= images.length) {
+                // All images loaded, transition to main website
+                gsap.to('.loader-container', { opacity: 0, duration: 0.5, onComplete: () => {
+                    // Remove loader container or redirect to main page
+                    document.querySelector('.loader-container').style.display = 'none'; 
+                    // Or: window.location.href = 'your-main-website-url.html'; 
+                }});
+            } else {
+                // Load next image after a delay
+                setTimeout(loadNextImage, 1000); // Change delay as needed
+            }
+        }
+
+        loadNextImage(); 
+    </script>
+
+</body>
+</html>
